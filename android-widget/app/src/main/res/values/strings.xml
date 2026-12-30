@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">1+0 위젯</string>
+    <string name="widget_name">1+0 일정</string>
+    <string name="widget_description">D-day와 다가오는 일정</string>
+</resources>

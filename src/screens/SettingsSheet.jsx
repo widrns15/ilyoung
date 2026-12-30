@@ -9,6 +9,7 @@ import {
   enablePush,
   isPushEnabled,
   pushSupported,
+  sendTestPush,
 } from '../lib/push';
 import RecurringSheet from '../components/RecurringSheet';
 import Sheet from '../components/Sheet';
@@ -61,6 +62,24 @@ export default function SettingsSheet({ onClose }) {
       toast(e?.message || '알림 설정에 실패했어요.');
     } finally {
       setPushBusy(false);
+    }
+  };
+
+  const [testBusy, setTestBusy] = useState(false);
+  const testPush = async () => {
+    if (testBusy) return;
+    setTestBusy(true);
+    try {
+      const sent = await sendTestPush(profile?.display_name);
+      toast(
+        sent > 0
+          ? `상대 기기 ${sent}대에 보냈어요.`
+          : '상대 기기에 알림이 꺼져 있어요. 상대가 설정 > 알림을 켜야 받을 수 있어요.',
+      );
+    } catch (e) {
+      toast(e?.message || '테스트 알림을 보내지 못했어요.');
+    } finally {
+      setTestBusy(false);
     }
   };
 
@@ -284,6 +303,31 @@ export default function SettingsSheet({ onClose }) {
               </div>
               {pushOn && (
                 <>
+                  <div className="settings-row">
+                    <span className="k">
+                      상대에게 테스트 알림
+                      <span
+                        style={{
+                          display: 'block',
+                          fontSize: 12,
+                          color: 'var(--muted)',
+                          fontWeight: 500,
+                          marginTop: 2,
+                        }}
+                      >
+                        상대 폰에 알림이 가는지 바로 확인해요.
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      className="v"
+                      onClick={testPush}
+                      disabled={testBusy}
+                      style={{ fontWeight: 700 }}
+                    >
+                      {testBusy ? '보내는 중…' : '보내기'}
+                    </button>
+                  </div>
                   <div className="settings-row">
                     <span className="k">
                       주말 결산
